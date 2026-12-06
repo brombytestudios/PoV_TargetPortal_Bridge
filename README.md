@@ -1,29 +1,25 @@
+![PoV TargetPortal Bridge](https://cdn.hexium.gg/upload/3517/images/ac61269478af8340c648d17f.png)
+
 # PoV TargetPortal Bridge
 
-Client plugin that makes TargetPortal treat ores and bars the same way Valheim portals do under Path of Valheiman.
+> **Unofficial sub mod** by Valheim_Senfdeckel. It is not part of Path of Valheiman and is not made, supported or endorsed by treextr or by the authors of the other mods it works with.
+
+Client add-on for **Path of Valheiman** together with **TargetPortal**: ore and bars behave at TargetPortal portals the same way PoV makes them behave at Valheim's portals.
 
 ## Features
 
-- The rule itself (craft option "Ore Portals" plus the boss of the biome) stays PoV's. TargetPortal already asks for it when its setting "Ignore item teleport restrictions" is `Default`. This plugin only adds what bypasses TargetPortal:
-- **Tooltip**: PoV's "Not teleportable" line on ore and bars shows the real state.
-- **Message**: when a TargetPortal trip is refused because of ore, the reason is shown instead of the generic message.
-- **Toll and craft tasks**: PoV's ore portal toll and its "carry ore through a portal" craft tasks apply to TargetPortal trips too, using the portal the player walked through.
-- **Diagnostics**: once per start, all non-teleportable items with PoV's boss assignment are written to the log.
-- Each part can be switched off. Works only through reflection and Harmony; nothing in PoV's rule is replaced.
-
-## Requirements
-
-- Valheim with BepInEx.
-- Path of Valheiman (hard dependency) and TargetPortal (soft dependency).
-- TargetPortal setting "Ignore item teleport restrictions" should be `Default` for PoV's rule to be applied.
-
-Unofficial add-on for Path of Valheiman by treextr, not affiliated with or endorsed by treextr. It ships no Path of Valheiman code or graphics and hooks into PoV at runtime. TargetPortal is a separate mod; this plugin ships none of its code and is not affiliated with or endorsed by its author.
+- The rule itself stays PoV's (the craft option "Ore Portals" plus the boss of the biome). TargetPortal already asks PoV when its setting "Ignore item teleport restrictions" is `Default`. This mod adds what TargetPortal bypasses:
+- **Tooltip:** PoV's "Not teleportable" line on ore and bars shows the real state.
+- **Message:** when a TargetPortal trip is refused because of ore, the reason is shown instead of the generic message.
+- **Toll and craft tasks:** PoV's ore portal toll and its "carry ore through a portal" craft tasks count for TargetPortal trips too.
+- **Diagnostics:** once per start, all non-teleportable items with PoV's boss assignment go to the log.
+- Each part can be switched off. Nothing in PoV's rule is replaced.
 
 ## Installation
 
-Put the DLL into `BepInEx/plugins/PoV_TargetPortal_Bridge/`.
+Install with a mod manager (for example Gale), or put the DLL into `BepInEx/plugins/Valheim_Senfdeckel-PoV_TargetPortal_Bridge/`.
 
-Client only.
+**Client only.** Set TargetPortal's "Ignore item teleport restrictions" to `Default` on the server, otherwise TargetPortal ignores PoV's rule.
 
 ## Configuration
 
@@ -37,10 +33,26 @@ Client only.
 | General | Craft tasks with TargetPortal | true | Count PoV's ore transport craft tasks on TargetPortal trips |
 | General | Log ore list | true | Log every refused item once per start |
 
+## Compatibility
+
+- Made for Path of Valheiman 6.0.16 and TargetPortal 1.2.7; it also loads under PoV 7.0.2 (beta).
+
+## Credits
+
+- [Path of Valheiman](https://valheim.hexium.gg/mods/treextr/PathOfValheiman) by treextr and [TargetPortal](https://valheim.hexium.gg/mods/Smoothbrain/TargetPortal) by Smoothbrain. This is an **unofficial add-on**, not affiliated with or endorsed by either author. It ships none of their code or graphics and hooks into them at runtime.
+- Icon rendered with the author's own tools.
+
+## Download
+
+Releases are on Hexium: https://valheim.hexium.gg/mods/Valheim_Senfdeckel/PoV_TargetPortal_Bridge
+
 ## Building
 
-C# 5, compiled with `csc` from .NET Framework 4 via `Build-PoVTargetPortal.ps1`. The script expects a local Valheim dedicated server with BepInEx and PoV next to the Tools folder; adjust the paths to build elsewhere. A test project is in `test/`.
+C# 5, compiled with `csc` from .NET Framework 4 by the `Build-*.ps1` script in this repository. The script expects a
+local Valheim dedicated server with BepInEx (and Path of Valheiman where needed) in a `server` folder next to the
+`Tools` folder this project came from; adjust the paths to build elsewhere. Offline tests, where present, are in `test/`.
 
 ## License
 
-All rights reserved. The source is published for reading and reference; no permission is granted to copy, modify or redistribute it.
+All rights reserved. The source is published for reading and reference; no permission is granted to copy, modify or
+redistribute it. See `LICENSE`.
