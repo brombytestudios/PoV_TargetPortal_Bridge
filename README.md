@@ -35,7 +35,7 @@ Install with a mod manager (for example Gale), or put the DLL into `BepInEx/plug
 
 ## Compatibility
 
-- Made for Path of Valheiman 6.0.16 and TargetPortal 1.2.7; it also loads under PoV 7.0.2 (beta).
+- Made for Path of Valheiman 6.0.16 and TargetPortal 1.2.7; it is also in use with PoV 7.0.2 and 7.2.1 (beta) in our players' setup.
 
 ## Credits
 
