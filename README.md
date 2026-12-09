@@ -35,7 +35,9 @@ Install with a mod manager (for example Gale), or put the DLL into `BepInEx/plug
 
 ## Compatibility
 
-- Made for Path of Valheiman 6.0.16 and TargetPortal 1.2.7; it is also in use with PoV 7.0.2, 7.2.1 and, since the evening of 2026-12-07, 7.3.0 (beta) in our players' setup.
+- Made for Path of Valheiman and TargetPortal 1.2.7. In use in our players' setup with PoV 7.0.2, 7.2.1 and 7.3.0 and, since 2026-12-09 (our Version 3.0.0), with **7.5.1**. Before that, a free test under 7.5.1 with one player (about 17 minutes) loaded 101 plugins on the client, none failed, and the log had no error lines from this mod. Its offline test suite passed against PoV 7.5.0 (46 cases, 0 wrong); read from the IL, the PoV code it uses is the same in 7.5.1.
+- PoV 7 is not on Hexium yet, so this package lists only TargetPortal: install Path of Valheiman 7 yourself. PoV 6 is no longer supported; older versions listed PoV 6.0.16 as a dependency.
+- 1.0.1 is the same code as 1.0.0; only the version number changed (compared in the IL). Everything above was run with 1.0.0.
 
 ## Credits
 
